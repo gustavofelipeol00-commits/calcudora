@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <style>
+*{box-sizing:border-box;font-family:Arial, Helvetica, sans-serif}
+body{
+  background:#1e1e1e;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.calculadora{
+  background:#2b2b2b;
+  padding:20px;
+  border-radius:16px;
+  width:260px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.display{
+  width:100%;
+  height:60px;
+  border:none;
+  border-radius:10px;
+  margin-bottom:15px;
+  font-size:24px;
+  text-align:right;
+  padding:10px;
+}
+
+.botoes{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  position: relative;
+    z-index: 1;
+}
+
+button{
+  height:50px;
+  border:none;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+  z-index: 2;
+  position: relative;
+}
+
+.numero{background:#3a3a3a;color:white}
+.operador{background:#ff9500;color:white}
+.igual{background:#34c759;color:white;grid-column:span 2}
+.limpar{background:#ff3b30;color:white}
+
+button:hover{opacity:0.8}
+</style>
+</head>
+<body>
+
+<div class="calculadora">
+
+<input id="tela"  class="display" type="text" placeholder="0" readonly>
+
+<div class="botoes">
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">9</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">8</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">7</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">6</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">5</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">4</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">3</button>
+    <button onclick="indentificandoNumero(this)" id="numero" class="numero">2</button>
+    <button onclick="indentificandoNumero(this)" id="numero1"class="numero">1</button>
+    <button onclick="indentificandoNumero(this)" id="numero"class="numero">0</button>
+    <button onclick="identificarOperadores(this)"   id="operador" class="operador">.</button>
+    <button onclick="identificarOperadores(this)"   id="operador" class="operador">+</button>
+    <button onclick="resposta(this)"   id="igual" class="igual">=</button>
+    <button onclick="identificarOperadores(this)"   id="operador" class="operador">*</button>
+    <button onclick="identificarOperadores(this)"   id="operador" class="operador">-</button>
+    <button onclick="identificarOperadores(this)"   id="operador"class="operador">/</button>
+    <button onclick="zerar()"   id="limpar" class="limpar">C</button>
+
+</div>
+
+</div>
+
+</body>
+</html>
